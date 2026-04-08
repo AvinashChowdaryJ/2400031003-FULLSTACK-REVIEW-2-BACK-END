@@ -1,0 +1,5 @@
+package com.fsad.achievementtracker.model;
+
+public class Achievement {
+
+}

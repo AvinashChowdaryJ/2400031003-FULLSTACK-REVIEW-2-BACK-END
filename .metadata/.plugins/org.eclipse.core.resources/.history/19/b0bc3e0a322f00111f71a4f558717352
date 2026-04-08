@@ -1,0 +1,5 @@
+package com.fsad.achievementtracker.service;
+
+public class NotificationService {
+
+}

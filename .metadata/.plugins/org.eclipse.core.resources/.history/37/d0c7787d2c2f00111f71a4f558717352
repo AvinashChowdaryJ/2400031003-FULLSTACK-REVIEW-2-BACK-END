@@ -1,0 +1,5 @@
+package com.fsad.achievementtracker.dto;
+
+public class AchievementDtos {
+
+}

@@ -1,0 +1,5 @@
+package com.fsad.achievementtracker.controller;
+
+public class AuthController {
+
+}

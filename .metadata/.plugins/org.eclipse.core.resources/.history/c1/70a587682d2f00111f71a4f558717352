@@ -1,0 +1,58 @@
+package com.fsad.achievementtracker.util;
+
+import com.fsad.achievementtracker.dto.AchievementDtos.AchievementResponse;
+import com.fsad.achievementtracker.dto.AuthDtos.UserResponse;
+import com.fsad.achievementtracker.dto.NotificationDtos.NotificationResponse;
+import com.fsad.achievementtracker.model.Achievement;
+import com.fsad.achievementtracker.model.Notification;
+import com.fsad.achievementtracker.model.User;
+
+public final class MapperUtil {
+
+    private MapperUtil() {
+    }
+
+    public static UserResponse toUserResponse(User user) {
+        return new UserResponse(
+            user.getId(),
+            String.valueOf(user.getId()),
+            user.getName(),
+            user.getEmail(),
+            user.getRole().name().toLowerCase(),
+            user.getDepartment(),
+            user.getPoints(),
+            user.getTier()
+        );
+    }
+
+    public static AchievementResponse toAchievementResponse(Achievement achievement) {
+        return new AchievementResponse(
+            achievement.getId(),
+            achievement.getStudent().getName(),
+            String.valueOf(achievement.getStudent().getId()),
+            achievement.getEvent(),
+            achievement.getCategory(),
+            achievement.getTitle(),
+            achievement.getDate(),
+            achievement.getImage(),
+            toFrontendStatus(achievement.getStatus().name()),
+            achievement.getAdminNote()
+        );
+    }
+
+    public static NotificationResponse toNotificationResponse(Notification notification) {
+        return new NotificationResponse(
+            notification.getId(),
+            String.valueOf(notification.getUser().getId()),
+            notification.getAchievementTitle(),
+            notification.getEvent(),
+            notification.getStatus(),
+            notification.getRead(),
+            notification.getTimestamp()
+        );
+    }
+
+    private static String toFrontendStatus(String status) {
+        return status.substring(0, 1) + status.substring(1).toLowerCase();
+    }
+}

@@ -1,0 +1,27 @@
+package com.fsad.achievementtracker.controller;
+
+import com.fsad.achievementtracker.dto.AuthDtos.UserResponse;
+import com.fsad.achievementtracker.service.UserService;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/users")
+@RequiredArgsConstructor
+public class UserController {
+
+    private final UserService userService;
+
+    @GetMapping("/students")
+    public List<UserResponse> getStudents() {
+        return userService.getStudents();
+    }
+
+    @GetMapping("/leaderboard")
+    public List<UserResponse> getLeaderboard() {
+        return userService.getLeaderboard();
+    }
+}

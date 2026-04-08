@@ -1,0 +1,5 @@
+package com.fsad.achievementtracker.config;
+
+public class WebConfig {
+
+}
